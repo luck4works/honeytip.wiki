@@ -11,7 +11,7 @@
 1. 이클립스 working tree에서 해당 프로젝트 checkout(정확히는 import project)
 1. checkout 후 이클립스에서 gradle native 붙임
 
-<깃 관련>
+### 깃 관련
 * 깃은 폴더 안에 .git을 만들고, 해당 폴더 전체를 저장소로 사용한다.
 * 깃헙 기본 설정은 순수 소스만 저장되고, 이클립스 프로젝트 설정 등이 없다.
 * 해당 폴더(저장소) 안에 여러 개의 프로젝트가 생성된다(one repo many project)
