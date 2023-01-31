@@ -21,7 +21,7 @@
 ### controller
 * @RequiredArgsConstructor는 final을 붙여야만 생성자를 만들어준다.
 * 컨트롤러에서 @Autowired 대신 @RequiredArgsConstructor + final 사용하여 주입한다.
-### annontaion
+### annotation
 * 폼 데이터를 컨트롤러에서 받을 때는 @ModelAttribute를 사용하거나 객체로 그냥 받음
 * ajax의 JSON.stringify된 데이터를 받을 때는 @RequestBody로 받음
 ### QuseryDSL
