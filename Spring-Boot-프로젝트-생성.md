@@ -18,12 +18,12 @@
 * @Setter는 안쓰고 생성자 또는 @Builder로 만든다.
 * DTO는 @Builder를 사용 시 기본생성자가 없어도 되는듯 하다
 * JPA의 entity는 @Builder를 사용하려면 기본 생성자가 있어야 한다.(@NoArgsContructor 사용)
-### :rocket: controller
+### controller
 * @RequiredArgsConstructor는 final을 붙여야만 생성자를 만들어준다.
 * 컨트롤러에서 @Autowired 대신 @RequiredArgsConstructor + final 사용하여 주입한다.
-### :rocket: annontaion
+### annontaion
 * 폼 데이터를 컨트롤러에서 받을 때는 @ModelAttribute를 사용하거나 객체로 그냥 받음
 * ajax의 JSON.stringify된 데이터를 받을 때는 @RequestBody로 받음
-### :rocket: QuseryDSL
+### QuseryDSL
 * where절 조건을 컴마로 여러 개를 한꺼번에 줄 수 있다.
 * 위의 내용을 활용하여 booleanBuilder 보다는 booleanExpression을 적극 활용
