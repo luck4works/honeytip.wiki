@@ -18,6 +18,7 @@
 * @Setter는 안쓰고 생성자 또는 @Builder로 만든다.
 * DTO는 @Builder를 사용 시 기본생성자가 없어도 되는듯 하다
 * JPA의 entity는 @Builder를 사용하려면 기본 생성자가 있어야 한다.(@NoArgsContructor 사용)
+-> 엔티티는 다른 생성자를 사용할 시 무조껀 기본생성자는 있어야 한다
 ### controller
 * @RequiredArgsConstructor는 final을 붙여야만 생성자를 만들어준다.
 * 컨트롤러에서 @Autowired 대신 @RequiredArgsConstructor + final 사용하여 주입한다.
