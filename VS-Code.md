@@ -10,8 +10,6 @@ Hello world, Bye world.
 -> Hello home, Bye home.
 ```
 
-
-
 ## 대소문자 변경
 ### 한 글자만 변경
 ```
@@ -21,8 +19,8 @@ Hello world, Bye world.
 
 ### 문자열 전체
 ```
-* \U // 대문자
-* \L // 소문자
+\U // 대문자
+\L // 소문자
 ```
 
 ### 예시
