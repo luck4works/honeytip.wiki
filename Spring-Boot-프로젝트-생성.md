@@ -24,7 +24,7 @@
 * 컨트롤러에서 @Autowired 대신 @RequiredArgsConstructor + final 사용하여 주입한다.
 ### annotation
 * 폼 데이터를 컨트롤러에서 받을 때는 @ModelAttribute를 사용하거나 객체로 그냥 받음
-* ajax의 JSON.stringify된 데이터를 받을 때는 @RequestBody로 받음
+* ajax 등으로 전송되는 json 데이터를 받을 때는 @RequestBody로 받음
 ### QuseryDSL
 * where절 조건을 컴마로 여러 개를 한꺼번에 줄 수 있다.
 * 위의 내용을 활용하여 booleanBuilder 보다는 booleanExpression을 적극 활용
