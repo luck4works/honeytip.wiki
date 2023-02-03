@@ -19,12 +19,32 @@
 * DTO는 @Builder를 사용 시 기본생성자가 없어도 되는듯 하다
 * JPA의 entity는 @Builder를 사용하려면 기본 생성자가 있어야 한다.(@NoArgsContructor 사용)
 -> 엔티티는 다른 생성자를 사용할 시 무조껀 기본생성자는 있어야 한다
-### controller
-* @RequiredArgsConstructor는 final을 붙여야만 생성자를 만들어준다.
-* 컨트롤러에서 @Autowired 대신 @RequiredArgsConstructor + final 사용하여 주입한다.
-### annotation
-* 폼 데이터를 컨트롤러에서 받을 때는 @ModelAttribute를 사용하거나 객체로 그냥 받음
-* ajax 등으로 전송되는 json 데이터를 받을 때는 @RequestBody로 받음
+### @RequiredArgsConstructor
+* final을 붙여야만 생성자를 만들어준다.
+* 컨트롤러에서 @Autowired 대신 @RequiredArgsConstructor + final 사용하여 주입하는 방식을 권장
+### @ModelAttribute
+* 컨트롤러에서 DTO 받을 때 사용하거나, 없어도  객체로 그냥 받음
+* 특수한 경우에는 선언하고 mapping해 주어야 한다.
+* ex) 폼에 list 형태의 데이터를 받는 경우
+```java
+public class A {
+	String val1;
+	String val2;
+}
+
+public class B {
+	String val1;
+	List<A> val2;
+}
+
+public String send(@ModelAttribute(value = "A") B list){
+	...
+}
+```
+
+### @RequestBody
+* ajax 등으로 전송되는 json 데이터를 받을 때 사용
+
 ### QuseryDSL
 * where절 조건을 컴마로 여러 개를 한꺼번에 줄 수 있다.
 * 위의 내용을 활용하여 booleanBuilder 보다는 booleanExpression을 적극 활용
