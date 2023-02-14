@@ -1,3 +1,23 @@
+## 개요
+* 멀고도 험한 길이다.
+* 하드웨어 수준(CPU)의 가상화 기능을 BIOS에서 켜야 한다.
+* Intel의 경우 'Intel Virtualization Technology' (VMX, VT-X 등의 이름으로도 불림), AMD의 경우 'SVM' 등
+* 윈도우에서 도커를 사용하기 위해서는 WSL을 통한 리눅스 기반 환경에서 사용한다.
+* 따라서 WSL 활성화 후 Docker Desktop (for Windows) 를 설치한다.
+* 윈도우 -> 하이퍼바이저(hyper-v) -> wsl -> docker
+* 참고로 윈도우에서 가상화 관련된 기능은 다음과 같다
+  + Hyper-V = MS 하이퍼바이저
+    - Hyper-V 플랫폼 esxi 느낌
+    - Hyper-V 관리도구 vSphere client 느낌
+    - vCenter 느낌은 없는 듯
+  + Linux용 Windows 하위 시스템 = WSL
+  + Windows 샌드박스 = 윈도우용 도커 느낌
+  + Windows 하이퍼바이저 플랫폼 = Oracle VirtualBox, Docker, QEMU 등의 서드 파티가 Hyper-V를 사용할 수 있게 해주는 API 라고 한다
+  + 가상 머신 플랫폼 = 가상 머신이 돌아가게 해준다
+  + 컨테이너 = 윈도우용 도커 느낌
+
+## WSL
+
 ### WSL 사용
 * wsl --install 을 통한 자동 설치 제대로 동작하지 않아서 안하는 것이 좋다.(수동으로 진행해라.)
 * https://learn.microsoft.com/ko-kr/windows/wsl/install-manual
@@ -17,3 +37,7 @@ dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /nores
 3. WSL 커널 업데이트
 * .msi 설치파일을 받아서도 가능하다.
 * 명령어로도 가능한데, 기억나지 않는다.(wsl --update??)
+
+## Docker Desktop
+### 설치
+1. 는 알아서
