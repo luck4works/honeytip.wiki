@@ -11,7 +11,7 @@
     - Hyper-V 관리도구 vSphere client 느낌
     - vCenter 느낌은 없는 듯
   + Linux용 Windows 하위 시스템 = WSL
-  + Windows 샌드박스 = 윈도우용 도커 느낌
+  + Windows 샌드박스 = 윈도우 가상머신 느낌
   + Windows 하이퍼바이저 플랫폼 = Oracle VirtualBox, Docker, QEMU 등의 서드 파티가 Hyper-V를 사용할 수 있게 해주는 API 라고 한다
   + 가상 머신 플랫폼 = 가상 머신이 돌아가게 해준다
   + 컨테이너 = 윈도우용 도커 느낌
