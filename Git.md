@@ -6,7 +6,20 @@
 * 놀랍게도 github 주소를 가지고 svn에서 가져다 쓰면 gradle native를 붙여서 동작이 가능하다! -> svn과 git의 혼용이 가능하다!
 * 이클립스 team synchronize의 fetch_head는 버그가 많은 것으로 보인다.(변경 사항이 제대로 반영되지 않고, 이클립스 재시작 후에 반영되는 것으로 보임)
 * 이클립스에서 프로젝트 생성 후 로컬 저장소에 share 하면 프로젝트가 workspace -> 로컬 저장소 working tree로 이동하며, disconnect 해도 계속 남아있다.
+### 저장소에서 부분(특정 폴더) 클론하기
+```
+// 먼저 로컬 저장소로 만들 위치로 이동 후 수행
+$ git init // 해당 위치를 로컬 저장소로 만듬
+$ git remote add -f origin [원격 저장소 URL] // 원격 저장소 등록, -f(fetch) 옵션이 필요한지는 모르겠음
 
+$ git sparse-checkout init
+$ git sparse-checkout set "[폴더명]" // 정확히 해당 폴더명만 적고, /folder/*, /folder, folder/ 이런 식으로는 사용하지 않음
+$ git pull origin master
+
+$ git sparse-checkout list //부분 클론 목록 확인
+$ git remote -v //원격 저장소 확인
+$ git config -l //설정 확인
+```
 ## 사용 방법
 ### 사용 환경
 * 이클립스 - 깃헙
