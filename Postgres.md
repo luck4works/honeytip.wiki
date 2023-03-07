@@ -28,8 +28,6 @@ pg_restore.exe
 --verbose
 --host=[IP]
 --port=[PORT]
---format=c 
---file=[파일경로]
 --dbname=[DB명]
 --username=[사용자]
 [백업파일명]
