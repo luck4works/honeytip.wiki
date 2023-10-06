@@ -1,11 +1,15 @@
-## 변수 활용
-### 사용
-* 괄호 안에 묶이는 친구들을 변수로 사용할 수 있다.
-* $1, $2 식으로 사용한다.
-### 예시
-```
-Hello world, Bye world.
-//([a-zA-z]*) world //찾기 
-//$1 home //바꾸기
--> Hello home, Bye home.
-```
+## 최소 설치할 것
+1. VS Code 관련
+* 본 프로그램
+* Extension
+> * Spring Boot Extension Pack
+> * Extension Pack for Java
+> * Gradle for Java
+> * Lombok Annotations Support for VS Code
+* 설정(settings.json)
+> * "java.jdt.ls.java.home": "java home 경로",
+> * "java.import.gradle.user.home": "gradle repository 경로",
+1. Git for Windows (VS Code의 기본 형상관리 사용을 위해)
+1. Java JDK 17 권장(Spring Boot Laguage Support Server 동작을 위해)
+
+
