@@ -1,7 +1,10 @@
 ### 테스트 환경 구성
 * nginx : reverse proxy 및 http > https 리다이렉트, SSL 설정
+[https://nginx.org/](https://nginx.org/)
 * tomcat : WAS 역할, 기본 설정 유지(http 8080 기본값)
+[https://tomcat.apache.org/download-90.cgi](https://tomcat.apache.org/download-90.cgi)
 * mkcert : localhost용 ssl인증서 생성
+[https://github.com/FiloSottile/mkcert/releases](https://github.com/FiloSottile/mkcert/releases)
 
 ### SSL 인증서 생성
 ```
