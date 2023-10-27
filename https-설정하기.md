@@ -5,13 +5,15 @@
 [https://tomcat.apache.org/download-90.cgi](https://tomcat.apache.org/download-90.cgi)
 * mkcert : localhost용 ssl인증서 생성
 [https://github.com/FiloSottile/mkcert/releases](https://github.com/FiloSottile/mkcert/releases)
+
 ### SSL 인증서 생성
 ```
 $ mkcert -install // 루트 인증서 생성(보관 잘 할것)
-$mkcert -CAROOT // 루트 인증서 경로 확인
+$ mkcert -CAROOT // 루트 인증서 경로 확인
 $ mkcert "*.example.dev" localhost 127.0.0.1 ::1 // localhost 인증서 생성(도메인은 의미가 없는듯)
 // .pem, key.pem 2가지 파일이 생성됨
 ```
+
 ### nginx 설정
 ```
 # HTTP to HTTPS redirect
