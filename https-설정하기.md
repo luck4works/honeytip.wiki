@@ -1,0 +1,35 @@
+### 테스트 환경 구성
+* nginx : reverse proxy 및 http > https 리다이렉트, SSL 설정
+* tomcat : WAS 역할, 기본 설정 유지(http 8080 기본값)
+* SSL인증서 : mkcert를 이용한 localhost 도메인
+
+### SSL 인증서 생성
+```
+mkcert -install // 루트 인증서 생성(보관 잘 할것)
+mkcert -CAROOT // 루트 인증서 경로 확인
+mkcert "*.example.dev" localhost 127.0.0.1 ::1 // localhost 인증서 생성(도메인은 의미가 없는듯)
+// .pem, key.pem 2가지 파일이 생성됨
+```
+
+### nginx 설정
+```
+    # HTTP to HTTPS redirect
+    server {
+        listen       80;
+        server_name  localhost;
+	return 301 https://localhost$request_uri;
+    }
+
+    # HTTPS 설정 및 tomcat redirect
+    server {
+        listen       443 ssl;
+        server_name  localhost;
+
+        ssl_certificate      C:\cert\hostCA.pem;
+        ssl_certificate_key  C:\cert\hostCA-key.pem;
+
+        location / {
+            proxy_pass http://localhost:8080/;
+        }
+    }
+```
