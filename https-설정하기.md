@@ -10,7 +10,7 @@
 ```
 $ mkcert -install // 루트 인증서 생성(보관 잘 할것)
 $ mkcert -CAROOT // 루트 인증서 경로 확인
-$ mkcert "*.example.dev" localhost 127.0.0.1 ::1 // localhost 인증서 생성(도메인은 의미가 없는듯)
+$ mkcert -pkcs12 "내가 추가하고 싶은 도메인명" localhost 127.0.0.1 ::1 // localhost 인증서 생성, pem도 되고 pkcs12도 됨
 // .pem, key.pem 2가지 파일이 생성됨
 ```
 
