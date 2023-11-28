@@ -1,3 +1,5 @@
+## Annotation 활용
+
 ### @RequiredArgsConstructor
 * final을 붙여야만 생성자를 만들어준다.
 * 컨트롤러에서 @Autowired 대신 @RequiredArgsConstructor + final 사용하여 주입하는 방식을 권장
