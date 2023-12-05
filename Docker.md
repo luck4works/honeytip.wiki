@@ -41,3 +41,24 @@ dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /nores
 ## Docker Desktop
 ### 설치
 1. 는 알아서
+
+## Docker on Ubuntu
+### Portainer를 활용하자
+### nginx reverse proxy
+* 주의! 도커에서 구동되는 nginx의 설정파일은 /etc/nginx/conf.d/default.conf다!
+* 단순 리버스 프록시는 아래와 같이 구성한다.
+```bash
+server {
+
+    ...
+
+    location /tomcat1 {
+      proxy_pass http://도커 내부 IP:도커 내부 포트
+    }
+
+    location /tomcat2 {
+      proxy_pass http://도커 내부 IP:도커 내부 포트
+    }
+
+}
+```
