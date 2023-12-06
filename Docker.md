@@ -44,6 +44,10 @@ dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /nores
 
 ## Docker on Ubuntu
 ### Portainer를 활용하자
+* 냉무
+### --expose=포트번호 옵션을 활용하자
+* --expose=포트번호 옵션은 호스트에 포트를 노출하지 않고 도커 내부에서만 사용이 가능하다!
+* nginx 리버스 프록시 뒷단의 톰캣 친구들은 이렇게 설정하자.
 ### nginx reverse proxy
 * 주의! 도커에서 구동되는 nginx의 설정파일은 /etc/nginx/conf.d/default.conf다!
 * 단순 리버스 프록시는 아래와 같이 구성한다.
