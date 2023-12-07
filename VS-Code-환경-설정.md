@@ -38,8 +38,8 @@ ssh-keygen -t rsa
 * 생성된 파일 중 id_rsa.pub 파일의 내용을 복사하여 원격지 사용자 홈폴더의 .ssh 아래 authorized_keys 파일 안에 추가한다.(없으면 만든다)
 * 로컬 c:\사용자\.ssh\config 의 연결정보에 아래와 같이 추가한다.(여기가 vs code의 ssh 설정 폴더인듯 하다)
 ```shell
-Host IP
-  HostName 호스트명
+Host displayed name
+  HostName 아이피
   Port 포드
   User 계정
   IdentityFile C:\사용자\.ssh\id_rsa //이건 로컬의 private 키파일 경로이다.
