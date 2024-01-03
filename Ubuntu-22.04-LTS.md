@@ -26,7 +26,7 @@
 ### 무한 로그인 문제
 * UI 로그인 시 로그인 되지 않고 루프를 도는 경우가 있음
 * 리눅스 장비가 정상 종료 되지 않고 그냥 꺼지는 경우에 발생하는 것으로 보이고, 환경변수가 날아가서 그런 것으로 예상됨
-* 현재로써 해결 방법은 root 환경변수(/etc/profile의 PATH 변수)를 설정하는 것
+* 현재로써 해결 방법은 root 환경변수(/etc/profile 또는 /etc/environment의 PATH)를 설정하는 것
 ```
 export PATH=/usr/local/bin:/usr/local/sbin:/sbin:/bin:/usr/bin:/usr/sbin
 ```
