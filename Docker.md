@@ -57,11 +57,11 @@ server {
     ...
 
     location /tomcat1 {
-      proxy_pass http://도커 내부 IP:도커 내부 포트
+      proxy_pass http://도커 내부 IP:도커 내부 포트;
     }
 
     location /tomcat2 {
-      proxy_pass http://도커 내부 IP:도커 내부 포트
+      proxy_pass http://도커 내부 IP:도커 내부 포트;
     }
 
 }
