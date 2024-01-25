@@ -50,6 +50,7 @@ dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /nores
 * snap docker는 호환되지 않는게 많아서 native docker가 나은 것 같다.
 * 네이티브 도커는 /etc/docker/daemon.json 파일에서 "data-root":"경로"를 통해 저장경로를 변경할 수 있다.
 * 스냅 도커는 안되더라
+* podman은 portainer가 안되는 듯 하다
 ### Portainer를 활용하자
 * 냉무
 ### --expose=포트번호 옵션을 활용하자
