@@ -38,19 +38,19 @@ dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /nores
 * .msi 설치파일을 받아서도 가능하다.
 * 명령어로도 가능한데, 기억나지 않는다.(wsl --update??)
 
-## Docker Desktop
+## Docker Desktop for Windows
 ### 설치
-1. 는 알아서
+* 는 알아서
 
 ## Docker on Ubuntu
 ### 설치
 * snap으로 설치된 도커는 systemctl이 아닌 snap으로 서비스를 정지시켜야 한다.
 * snap으로 설치된 도커는 snap remove docker --purge 로 약간 강제삭제? 처럼 해서 지워야 한다.
 * apt install docker.io로 쉽게 설치 가능하다는 걸 이제야 알았다. snap 만큼 쉽다.
-* snap docker는 호환되지 않는게 많아서 native docker가 나은 것 같다.
-* 네이티브 도커는 /etc/docker/daemon.json 파일에서 "data-root":"경로"를 통해 저장경로를 변경할 수 있다.
-* 스냅 도커는 안되더라
-* podman은 portainer가 안되는 듯 하다
+* snap docker는 호환되지 않는게 많아서 apt docker가 나은 것 같다.
+* apt 도커는 /etc/docker/daemon.json 파일에서 "data-root":"경로"를 통해 저장경로를 변경할 수 있다.
+* 스냅 도커는 변경하면 오류 나고 안되더라. 아마 설정이 다른 것으로 보인다.
+* podman은 portainer가 안되는 듯 하다.
 ### Portainer를 활용하자
 * 냉무
 ### --expose=포트번호 옵션을 활용하자
