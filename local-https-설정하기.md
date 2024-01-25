@@ -5,6 +5,7 @@
 [https://tomcat.apache.org/download-90.cgi](https://tomcat.apache.org/download-90.cgi)
 * mkcert : localhost용 ssl인증서 생성
 [https://github.com/FiloSottile/mkcert/releases](https://github.com/FiloSottile/mkcert/releases)
+* 참고로 letsencrypt는 certbot으로 한다.
 
 ### SSL 인증서 생성
 ```
