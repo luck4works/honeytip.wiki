@@ -33,5 +33,7 @@ export PATH=/usr/local/bin:/usr/local/sbin:/sbin:/bin:/usr/bin:/usr/sbin
 * 로그인 방식 전환은 GUI 화면에서 ctrl + alt + F1(GUI), ctrl + alt + F2(CLI), 그 외는 grub에서 수동으로 CLI 진입 설정
 
 ### 알 수 없는 CPU 점유율
-* /lib/systemd/system/dc1r6oDr.service 서비스 및 /bin/OBllapK1 1 1 이 등록된 /etc/cron.d/TmhDMNMr 이 네트워크에 연결되어 있을 시 CPU 코어의 절반 정도가 100% usage를 사용하는 현상 발생
+* /lib/systemd/system/dc1r6oDr.service 서비스에 /bin/OBllapK1 이 등록되어 있음
+* /etc/cron.d/TmhDMNMr 에도 /bin/OBllapK1 이 등록되어 크론으로 돌아가고 있음
+* 이런 상황에서 네트워크에 연결되어 있을 시 CPU 코어의 절반 정도가 100% usage를 사용하는 현상 발생
 * 해당 서비스 disable 및 크론 주석처리 후 CPU 점유율 정상으로 돌아옴
