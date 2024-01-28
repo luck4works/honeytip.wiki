@@ -3,7 +3,7 @@
 * 깃은 폴더 안에 .git을 만들고, 해당 폴더 전체를 저장소로 사용한다.
 * 깃헙 기본 설정은 순수 소스만 저장되고, 이클립스 프로젝트 설정 등이 없다.
 * 해당 폴더(저장소) 안에 여러 개의 프로젝트가 생성된다(one repo many project)
-* 놀랍게도 github 주소를 가지고 svn에서 가져다 쓰면 gradle native를 붙여서 동작이 가능하다! -> svn과 git의 혼용이 가능하다!
+* github 주소를 가지고 svn에서 가져다 쓰면 gradle native를 붙여서 동작이 가능하다 -> svn과 git의 혼용이 가능하다
 * 이클립스 team synchronize의 fetch_head는 버그가 많은 것으로 보인다.(변경 사항이 제대로 반영되지 않고, 이클립스 재시작 후에 반영되는 것으로 보임)
 * 이클립스에서 프로젝트 생성 후 로컬 저장소에 share 하면 프로젝트가 workspace -> 로컬 저장소 working tree로 이동하며, disconnect 해도 계속 남아있다.
 ### 저장소에서 부분(특정 폴더) 클론하기
