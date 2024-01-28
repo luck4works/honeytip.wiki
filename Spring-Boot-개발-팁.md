@@ -41,7 +41,7 @@ https://tecoble.techcourse.co.kr/post/2021-05-16-dto-vs-vo-vs-entity/
 |로직 포함|불가|가능|가능|
 
 ### Spring Boot Test
-* 다 필요 없고 @SpringBootTest 랑 assertThat/assertEquals 만 활용하면 된다
+* @SpringBootTest 랑 assertThat/assertEquals 만 활용하면 된다
 
 ```java
 @SpringBootTest
@@ -99,8 +99,8 @@ for(Object obj : objectList) {
 ```
 
 ### Model 사용
-* Controller에서 폼 데이터를 받을 때 DTO 대신 Model로 받아도 된다고 한다!
-* 마치 Map 처럼 동작한다고 한다!
+* Controller에서 폼 데이터를 받을 때 DTO 대신 Model로 받아도 된다.
+* 마치 Map 처럼 동작한다.
 
 ## 권장하는 프로젝트 구조
 
