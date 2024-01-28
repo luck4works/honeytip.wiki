@@ -1,5 +1,4 @@
 ## 개요
-* 멀고도 험한 길이다.
 * 하드웨어 수준(CPU)의 가상화 기능을 BIOS에서 켜야 한다.
 * Intel의 경우 'Intel Virtualization Technology' (VMX, VT-X 등의 이름으로도 불림), AMD의 경우 'SVM' 등
 * 윈도우에서 도커를 사용하기 위해서는 WSL을 통한 리눅스 기반 환경에서 사용한다.
@@ -19,7 +18,7 @@
 ## WSL
 
 ### WSL 사용
-* wsl --install 을 통한 자동 설치 제대로 동작하지 않아서 안하는 것이 좋다.(수동으로 진행해라.)
+* wsl --install 을 통한 자동 설치 제대로 동작하지 않아서 안 하는 것이 좋다.(수동으로 진행해라.)
 * https://learn.microsoft.com/ko-kr/windows/wsl/install-manual
 * WSL을 활성화 하면 다른 VM 솔루션(Oralcle VirtualBox, VMware) 등이 동작하지 않는다.(현재는 버전이 올라가서 된다고도 하는데 확인은 안되었음)
 * 리눅스 배포판이 없어도 Docker Desktop(for Windows)이 동작한다.
@@ -40,25 +39,25 @@ dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /nores
 
 ## Docker Desktop for Windows
 ### 설치
-* 는 알아서
+* 없음
 
 ## Docker on Ubuntu
 ### 설치
-* snap으로 설치된 도커는 systemctl이 아닌 snap으로 서비스를 정지시켜야 한다.
-* snap으로 설치된 도커는 snap remove docker --purge 로 약간 강제삭제? 처럼 해서 지워야 한다.
+* snap으로 설치된 도커는 systemctl이 아닌 snap으로 서비스를 정지 시켜야 한다.
+* snap으로 설치된 도커는 snap remove docker --purge 로 강제 삭제처럼 지워야 한다.
 * apt install docker.io로 쉽게 설치 가능하다는 걸 이제야 알았다. snap 만큼 쉽다.
 * snap docker는 호환되지 않는게 많아서 apt docker가 나은 것 같다.
 * systemctl enable --now docker //시작시 실행되도록
-* apt 도커는 /etc/docker/daemon.json 파일에서 "data-root":"경로"를 통해 저장경로를 변경할 수 있다.
+* apt 도커는 /etc/docker/daemon.json 파일에서 "data-root":"경로"를 통해 저장 경로를 변경할 수 있다.
 * 스냅 도커는 변경하면 오류 나고 안되더라. 아마 설정이 다른 것으로 보인다.
 * podman은 portainer가 안되는 듯 하다.
 ### Portainer를 활용하자
-* 냉무
+* 없음
 ### --expose=포트번호 옵션을 활용하자
-* --expose=포트번호 옵션은 호스트에 포트를 노출하지 않고 도커 내부에서만 사용이 가능하다!
-* nginx 리버스 프록시 뒷단의 톰캣 친구들은 이렇게 설정하자.
+* --expose=포트번호 옵션은 호스트에 포트를 노출하지 않고 도커 내부에서만 사용이 가능하다.
+* nginx 리버스 프록시 뒷단의 톰캣은 이렇게 설정하자.
 ### nginx reverse proxy
-* 주의! 도커에서 구동되는 nginx의 설정파일은 /etc/nginx/conf.d/default.conf다!
+* 주의! 도커에서 구동되는 nginx의 설정파일은 /etc/nginx/conf.d/default.conf 에 있다.
 * 단순 리버스 프록시는 아래와 같이 구성한다.
 ```bash
 server {
