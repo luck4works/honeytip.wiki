@@ -76,3 +76,16 @@ server {
 
 }
 ```
+
+## Podman
+### 파일 경로 1
+* /etc/containers/storage.conf
+* docker 보다 설정이 까다롭다.
+```
+[storage]
+driver = "overlay"
+graphroot = "/data"
+```
+### 파일 경로 2
+* /usr/share/containers/containers.conf
+* 용도를 모르겠다.
