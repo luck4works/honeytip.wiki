@@ -38,6 +38,7 @@ export PATH=/usr/local/bin:/usr/local/sbin:/sbin:/bin:/usr/bin:/usr/sbin
 * 이런 상황에서 네트워크에 연결되어 있을 시 CPU 코어의 절반 정도가 100% usage를 사용하는 현상 발생
 * 웃긴건 top의 프로세스 사용량에서는 나타나지 않고, 전체 cpu 사용량을 점유하고 있는 것으로만 나타나며, cockpit을 통해 확인하였음
 * 해당 서비스 disable 및 크론 주석처리 후 CPU 점유율 정상으로 돌아옴
+* 이후에도 원인불명의 높은 CPU 점유율 발생 중
 
 ### 데이터 폴더 마운트
 * /etc/fstab
