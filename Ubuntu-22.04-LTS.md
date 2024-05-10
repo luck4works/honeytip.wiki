@@ -40,6 +40,7 @@ export PATH=/usr/local/bin:/usr/local/sbin:/sbin:/bin:/usr/bin:/usr/sbin
 * 해당 서비스 disable 및 크론 주석처리 후 CPU 점유율 정상으로 돌아옴
 * 이후에도 원인불명의 높은 CPU 점유율 발생 중
 * docker 또는 GUI로 인해 발생하는 것 처럼 보임
+* Lenovo 장비 자체에 문제가 있는 것인가??
 
 ### 데이터 폴더 마운트
 * /etc/fstab
