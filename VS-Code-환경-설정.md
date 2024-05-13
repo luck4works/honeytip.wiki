@@ -44,3 +44,4 @@ Host displayed name
   User 계정
   IdentityFile C:\사용자\.ssh\id_rsa //이건 로컬의 private 키파일 경로이다.
 ```
+* root로만 된다...
