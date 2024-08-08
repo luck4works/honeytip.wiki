@@ -37,3 +37,17 @@ server {
     }
 }
 ```
+
+### cors 대비 설정
+```php
+location ~* ^/boot/(.*) {
+    # 필터링
+    if ($args ~* "referenceValue") { return 500; }
+
+    # url 변경
+    rewrite ^/boot/(.*) /geoserver/$1 break;
+
+    # 변경 후 bypass
+    proxy_pass http://121.135.104.61:30003;
+}
+```
