@@ -14,3 +14,8 @@
 ### 핵심 jar
 * service class: org.egovframe.rte.fdl.cmmn-4.2.0.jar
 * repository class: org.egovframe.rte.psl.dataaccess-4.2.0.jar
+
+### jar 사용 시 주의사항
+* gradle은 자비가 없어서 외부 lib를 referenced lib 형태로 사용하면 빌드 시에 사용하지 않는다.
+* 따라서 build.gradle에 직접 명기하거나, import를 통해 project and external dependency 로 해야 한다.
+* 이는 적용규칙 /WEB-INF/lib에 .jar 를 맞추기 위해서도 필요하다.
