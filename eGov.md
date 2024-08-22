@@ -14,6 +14,7 @@
 ### 핵심 jar
 * service class: org.egovframe.rte.fdl.cmmn-4.2.0.jar
 * repository class: org.egovframe.rte.psl.dataaccess-4.2.0.jar
+* 실행환경 경량화 파일(eGovFrame_Lite_Minimum_4.2.0.zip)에 둘 다 들어있다.
 
 ### jar 사용 시 주의사항
 * gradle은 자비가 없어서 외부 lib를 referenced lib 형태로 사용하면 빌드 시에 사용하지 않는다.
