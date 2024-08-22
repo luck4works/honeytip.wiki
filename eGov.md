@@ -1,3 +1,16 @@
 ### 용어정리
-*실행환경: 전자정부 .jar 파일
-*개발환경: 전자정부용으로 개조된 이클립스/기타 도구
+* 실행환경: 전자정부 .jar 파일
+* 개발환경: 전자정부용으로 개조된 이클립스/기타 도구
+
+### 적용규칙(4.2 메뉴얼)
+* controller/serivce/repository 레이어를 나누고, 인접 레이어간에만 호출할것
+* "[웹어플리케이션 루트 디렉토리]/WEB-INF/lib/" 폴더에 "org.egovframe.rte"로 시작하는 .jar 파일이 존재하는지 확인
+* org.egovframe.rte 패키지 import 해서 사용
+* batis 계열의 경우 repository class는 EgovAbstractDAO(EgovAbstractMapper) extends
+* hibernate/jpa 계열의 경우 쓰던대로 CrudRepository/JpaRepository 사용 -> 뭐임... 결국 이건 없다는 소리
+* Spring JDBC의 경우 -> 아직 몰?루
+* service class는 EgovAbstractServiceImpl(또는 AbstractServiceImpl) extends
+
+### 핵심 jar
+* service class: org.egovframe.rte.fdl.cmmn-4.2.0.jar
+* repository class: org.egovframe.rte.psl.dataaccess-4.2.0.jar
