@@ -40,7 +40,7 @@ const map = new Map({
 > * tileLayer from 'ol/layer.js';
 > * tileLayer from 'ol/layer/WebGLTile.js';
 ### 제대로 동작하지 않는 듯한 기분이 들 때
-* 원인: 지오서버 기본 grid셋에 맞춰 openlayers에서 불러오지 못하여 다시 일반 wms으로 생성하는 것으로 보임
+* 원인: openlayers의 요청이 지오서버 기본 grid셋(256x256)에 정확히 맞지 않아 다시 일반 wms으로 생성하는 것으로 보임
 * 해결방안1: tiledwms 레이어 생성 시 params에 높이, 너비를 직접 256x256으로 지정
 ```js
  params: {
@@ -48,9 +48,17 @@ const map = new Map({
             'FORMAT': 'image/png8', 'WIDTH': 256, 'HEIGHT': 256, 'CRS': 'EPSG:27700'
         },
 ```
-* 해결방안2: map 생성 시 
+* 해결방안2: map 생성 시 pixelRatio 옵션을 설정
 ```js
-*  pixelRatio: 1,
+const map = new Map({
+  layers: layers,
+  target: 'map',
+  view: new View({
+    center: [-10997148, 4569099],
+    zoom: 4,
+  }),
+  pixelRatio: 1,
+});
 ```
-* 이 외에 FORMAT_OPTION이나 TILEGRID를 직접 설정하는 방법도 있는 것으로 보임
+* 2번 방안이 제일 깔끔하고, 이 외에 FORMAT_OPTION이나 TILEGRID를 직접 설정하는 방법도 있는 것으로 보임
 * 출처: https://gis.stackexchange.com/questions/328364/geoserver-not-caching-tiles-when-using-wms-with-direct-integration-enabled-and-c
