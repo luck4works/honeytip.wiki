@@ -22,6 +22,10 @@
 * 이는 적용규칙 /WEB-INF/lib에 .jar 를 맞추기 위해서도 필요하다.
 
 ### bootJar/bootWar/war
-* bootWar/war 설정 방법은 build.gradle에 다음과 같은 설정을 한다
-코틀린?그루비?
-* bootJar의 경우는 WEB-INF 폴더가 포함되지 않는다. 이게 상관 없는지는 egov에 문의 하고 싶은데 사이트가 맛이 간건지 안된다
+* bootWar/war 설정 방법은 build.gradle에 기타 등등의 별도 설정이 필요하다.
+* bootJar는 bootWar/war와 달리 경우는 WEB-INF 폴더가 존재하는 형태가 아니다.
+
+### eGov 문의사항 답변
+* @Repository가 Spring JDBC를 사용하는 경우 전자정부 실행 환경을 사용하지 않아도 된다.
+* 폴더 적용(/WEB-INF/lib/org.egovframe.rte~)는 반드시 해당 경로에 위치할 필요는 없고, 존재하기만 하면 된다.
+* 스프링부트 프로젝트에 전자정부 적용은 결론적으로 @Service만 impl하면 된다.
