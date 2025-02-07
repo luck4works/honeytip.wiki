@@ -10,7 +10,17 @@
 * root 계정으로 진행
 * swap 끄기(AWS 우분투에서는 기본적으로 꺼져있음)
 ```linux
-?
+#swap 임시 비활성화
+sudo swapoff -a 
+
+#swap 영구 비활성화
+sudo sed -i '/swap/s/^/#/' /etc/fstab
+
+#메모리 상태 확인
+sudo free -m
+
+#swap 메모리 상태 확인, 출력값이 없으면 swap 메모리 비활성화 상태
+sudo swapon -s
 ```
 * 방화벽 끄기
 ```linux
