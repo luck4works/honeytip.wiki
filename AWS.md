@@ -1,0 +1,12 @@
+# 외부 -> public subnet -> private subnet 접속
+* private subnet으로의 inbound 개념
+* 일반적으로 bastion host 방식 사용
+* private subnet 내 ec2 생성 시 반드시 키 페어(.pem)를 선택
+* bastion host에서 접속 시 해당 키 페어를 사용하여 private subnet에 접속
+```linux
+ssh -i <해당 키 페어> <사용자>@<private subnet의 private ip>
+```
+# private subnet -> public subnet -> 외부 리소스 접근
+* db의 업데이트 등 private subnet에서 외부 리소스에 접근이 필요할 때
+* private subnet에서 outbound 개념
+* NAT gateway(신식) 또는 NAT instance(구식) -> 둘 다 비용 발생, gateway가 비쌈
