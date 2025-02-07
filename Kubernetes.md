@@ -14,7 +14,7 @@
 * 각 머신 별 hostname 변경(호스트 네임 변경 시 노드를 다시 등록해야 함, control plane 포함)
 * 각 머신 업데이트
 
-# 컨테이너 런타임 설정(모든 머신)
+# 컨테이너 런타임 설정(모두)
 ```linux
 sudo apt-get update
 
@@ -38,7 +38,7 @@ vi /etc/containerd/config.toml
 sudo systemctl restart containerd
 ```
 
-# 쿠버네티스 패키지 설치(모든 머신)
+# 쿠버네티스 패키지 설치(모두)
 * 버전 변경에 따라 바뀌니 공식 사이트의 최신 지침을 따를 것 
 ```linux
 sudo apt-get update
@@ -72,21 +72,27 @@ mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
-* 루트로 하는 경우(별도의 설정이 없다면 로그인 할 때마다 실행 필요)
+* root로 하는 경우(별도의 설정이 없다면 로그인 할 때마다 실행 필요)
 ```linux
 export KUBECONFIG=/etc/kubernetes/admin.conf
 ```
 * 위 설정을 하지 않는 경우 kubectl 명령어 실행 불가
 
-# 노드 -> 컨트롤 조인
+# 노드 -> 컨트롤 조인(노드)
 * 팁: 컨트롤에서 kubeadm init 결과 나오는 명령어(특히 private IP) 그대로 입력해야 조인됨
 ```linux
-kubeadm join dasfiosdjaf
+kubeadm join <control-plane-host>:<control-plane-port> --token <token> --discovery-token-ca-cert-hash sha256:<hash>
+```
+* 토큰/디스커버리해쉬를 잃어버린 경우
+```linux
+# 토큰
+???
+# 디스커버리 해시
+???
 ```
 
 # CNI 설정(컨트롤만?)
-* kubeadm init 후 환경설정 적용 후 -> kubectl 사용 가능
-* 경로는 변경 될 수 있으니 최신버전을 확인할 것
+* cni addon provider 및 버전에 따라 경로는 변경 될 수 있으니 최신 버전을 확인할 것
 ```linux
 kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml
 ```
@@ -94,12 +100,26 @@ kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/we
 # 배포
 * 설정이 쉬운 방법: Node Port(각 노드에 직접 접근하도록 포트 설정)
 * deployment.yaml
+```linux
+???
+```
 * service.yaml
+```linux
+???
+```
 
 # 도움이 되는 명령어
 * 저널 컨트롤를 통한 kubelet log 확인
 ```linux
 journalctl -u kubelet -f
+```
+* 구성요소 상태 확인
+```linux
+kubectl get <pod/node/deployment/relicaset/service> -o wide
+```
+* control plane 구성요소 상태 확인
+```linux
+?
 ```
 
 # 오류 처리
