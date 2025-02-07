@@ -76,7 +76,7 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```linux
 export KUBECONFIG=/etc/kubernetes/admin.conf
 ```
-* 위 설정을 하지 않는 경우 kubectl 명령어 실행 불가
+* 위 설정을 node에 하는 경우 kubectl 실행 가능
 
 # 노드 -> 컨트롤 조인(노드)
 * 팁: 컨트롤에서 kubeadm init 결과 나오는 명령어(특히 private IP) 그대로 입력해야 조인됨
