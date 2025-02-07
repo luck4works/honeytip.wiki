@@ -172,7 +172,11 @@ spec:
 kubectl apply -f <deployment/service.yaml>
 ```
 * yaml 대신 kubectl expose 명령어를 사용하여 서비스 생성도 가능
-
+* endpoint 접근하기
+```linux
+# 브라우저에서
+<node IP>:<node port>
+```
 # 도움이 되는 명령어
 * 저널 컨트롤를 통한 kubelet log 확인
 ```linux
