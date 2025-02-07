@@ -123,7 +123,7 @@ spec:
         ports:
         - containerPort: 80
 ```
-* service.yaml
+* nginx service.yaml 예시
 ```linux
 apiVersion: v1
 kind: Service
