@@ -106,9 +106,9 @@ kubeadm join <control-plane-host>:<control-plane-port> --token <token> --discove
 * 토큰/해쉬를 잃어버린 경우
 ```linux
 # 토큰
-kubeadm token list -> 다 나오는지 확인 필요
-# 해시
-???
+kubeadm token list
+# 해쉬
+openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outform der 2>/dev/null | openssl dgst -sha256 -hex | sed 's/^.* //'
 ```
 
 # CNI 설정(컨트롤만? -> 확인 필요)
