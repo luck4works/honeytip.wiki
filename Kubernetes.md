@@ -167,6 +167,10 @@ spec:
       # will allocate a port from a range (default: 30000-32767)
       nodePort: 30007
 ```
+* 적용하기
+```linux
+kubectl apply -f <deployment/service.yaml>
+```
 * yaml 대신 kubectl expose 명령어를 사용하여 서비스 생성도 가능
 
 # 도움이 되는 명령어
