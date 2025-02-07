@@ -8,10 +8,20 @@
 
 # 미리 설정하면 좋은 것
 * root 계정으로 진행
-* swap 끄기
+* swap 끄기(AWS 우분투에서는 기본적으로 꺼져있음)
+```linux
+?
+```
 * 방화벽 끄기
+```linux
+# ufw를 사용하는 경우
+sudo systemctl stop ufw
+```
 * AWS 보안그룹 모두 허용
 * 각 머신 별 hostname 변경(호스트 네임 변경 시 노드를 다시 등록해야 함, control plane 포함)
+```linux
+sudo hostnamectl set-hostname <변경할 호스트명>
+```
 * 각 머신 업데이트
 
 # 컨테이너 런타임 설정(모두)
@@ -83,11 +93,11 @@ export KUBECONFIG=/etc/kubernetes/admin.conf
 ```linux
 kubeadm join <control-plane-host>:<control-plane-port> --token <token> --discovery-token-ca-cert-hash sha256:<hash>
 ```
-* 토큰/디스커버리해쉬를 잃어버린 경우
+* 토큰/해쉬를 잃어버린 경우
 ```linux
 # 토큰
 kubeadm token list -> 다 나오는지 확인 필요
-# 디스커버리 해시
+# 해시
 ???
 ```
 
