@@ -16,6 +16,11 @@
 
 # 컨테이너 런타임 설정(모든 머신)
 ```linux
+sudo apt-get update
+
+# 설치
+sudo apt-get install containerd
+
 # containerd 구성 파일 생성
 sudo mkdir -p /etc/containerd
 
@@ -34,10 +39,44 @@ sudo systemctl restart containerd
 ```
 
 # 쿠버네티스 패키지 설치(모든 머신)
-* 공식 사이트의 지침을 따름
+* 버전 변경에 따라 바뀌니 공식 사이트의 최신 지침을 따를 것 
+```linux
+sudo apt-get update
 
-# control plane 초기화(컨트롤)
-* kubeadm init
+# 필요 패키지 설치
+sudo apt-get install -y apt-transport-https ca-certificates curl gpg
+
+# 쿠버네티스 공개 사인 키 다운로드
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
+# 쿠버네티스 apt 레파지토리 추가
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.32/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+# 업데이트 및 쿠버네티스 도구 설치
+sudo apt-get update
+sudo apt-get install -y kubelet kubeadm kubectl
+sudo apt-mark hold kubelet kubeadm kubectl
+
+# kublet 서비스 실행 설정
+sudo systemctl enable --now kubelet
+```
+
+# control plane 설정(컨트롤)
+* 초기화
+```linux
+kubeadm init
+```
+* 초기화 후 다른 사용자가 쿠버네티스를 사용할 수 있도록 설정
+```linux
+mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
+```
+* 루트로 하는 경우(별도의 설정이 없다면 로그인 할 때마다 실행 필요)
+```linux
+export KUBECONFIG=/etc/kubernetes/admin.conf
+```
+* 위 설정을 하지 않는 경우 kubectl 명령어 실행 불가
 
 # 노드 -> 컨트롤 조인
 * 팁: 컨트롤에서 kubeadm init 결과 나오는 명령어(특히 private IP) 그대로 입력해야 조인됨
