@@ -1,7 +1,7 @@
 # 테스트 환경
 * kubernetes v1.32
 * AWS EC2 t2.medium (control plane)
-* AWS EC2 t2.small (node) x2
+* AWS EC2 t2.small (node) x2 -> 가능한지 다시 확인 필요
 * AMI Ubuntu 22.04 LTS
 * Container Runtime containerd
 * CNI WeaveNet
@@ -37,7 +37,7 @@ sudo systemctl restart containerd
 * 공식 사이트의 지침을 따름
 
 # 노드 -> 컨트롤 조인
-* 팁: 컨트롤에서 kubeadm init 결과 나오는 명령어(특히 IP) 그대로 입력해야 조인됨
+* 팁: 컨트롤에서 kubeadm init 결과 나오는 명령어(특히 private IP) 그대로 입력해야 조인됨
 ```linux
 kubeadm join dasfiosdjaf
 ```
@@ -48,6 +48,11 @@ kubeadm join dasfiosdjaf
 ```linux
 kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml
 ```
+
+# 배포
+* 설정이 쉬운 방법: Node Port(각 노드에 직접 접근하도록 포트 설정)
+* deployment.yaml
+* service.yaml
 
 # 도움이 되는 명령어
 * 저널 컨트롤를 통한 kubelet log 확인
