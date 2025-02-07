@@ -107,6 +107,7 @@ kubeadm join <control-plane-host>:<control-plane-port> --token <token> --discove
 ```linux
 # 토큰
 kubeadm token list
+
 # 해쉬
 openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outform der 2>/dev/null | openssl dgst -sha256 -hex | sed 's/^.* //'
 ```
