@@ -15,3 +15,8 @@ ssh <사용자>@<private subnet의 private ip>
 * NAT gateway(신식) 또는 NAT instance(구식) -> 둘 다 비용 발생, gateway가 비싸고, eip도 사용함
 * public subnet에 nat gw 생성 -> private subnet의 gw 연결 및 라우팅 테이블 수정(0.0.0.0/0 -> gw) 
 * 무조껀 0.0.0.0/0만 되는듯
+
+# API Gateway
+* 는 VPC 외부에 있을걸?
+* http uri 연결로 private subnet이 되는지?
+* vpc 리소스 접근인지?
