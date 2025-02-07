@@ -36,6 +36,9 @@ sudo systemctl restart containerd
 # 쿠버네티스 패키지 설치(모든 머신)
 * 공식 사이트의 지침을 따름
 
+# control plane 초기화(컨트롤)
+* kubeadm init
+
 # 노드 -> 컨트롤 조인
 * 팁: 컨트롤에서 kubeadm init 결과 나오는 명령어(특히 private IP) 그대로 입력해야 조인됨
 ```linux
