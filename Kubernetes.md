@@ -86,12 +86,12 @@ kubeadm join <control-plane-host>:<control-plane-port> --token <token> --discove
 * 토큰/디스커버리해쉬를 잃어버린 경우
 ```linux
 # 토큰
-???
+kubeadm token list -> 다 나오는지 확인 필요
 # 디스커버리 해시
 ???
 ```
 
-# CNI 설정(컨트롤만?)
+# CNI 설정(컨트롤만? -> 확인 필요)
 * cni addon provider 및 버전에 따라 경로는 변경 될 수 있으니 최신 버전을 확인할 것
 ```linux
 kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml
@@ -101,11 +101,47 @@ kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/we
 * 설정이 쉬운 방법: Node Port(각 노드에 직접 접근하도록 포트 설정)
 * deployment.yaml
 ```linux
-???
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.14.2
+        ports:
+        - containerPort: 80
 ```
 * service.yaml
 ```linux
-???
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-service
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: MyApp
+  ports:
+    - port: 80
+      # By default and for convenience, the `targetPort` is set to
+      # the same value as the `port` field.
+      targetPort: 80
+      # Optional field
+      # By default and for convenience, the Kubernetes control plane
+      # will allocate a port from a range (default: 30000-32767)
+      nodePort: 30007
 ```
 
 # 도움이 되는 명령어
@@ -113,13 +149,13 @@ kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/we
 ```linux
 journalctl -u kubelet -f
 ```
-* 구성요소 상태 확인
+* 쿠버네티스 구성요소 상태 확인
 ```linux
 kubectl get <pod/node/deployment/relicaset/service> -o wide
 ```
 * control plane 구성요소 상태 확인
 ```linux
-?
+kubectl get componentstatuses
 ```
 
 # 오류 처리
