@@ -99,7 +99,7 @@ kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/we
 
 # 배포
 * 설정이 쉬운 방법: Node Port(각 노드에 직접 접근하도록 포트 설정)
-* deployment.yaml
+* nginx deployment.yaml 예시
 ```linux
 apiVersion: apps/v1
 kind: Deployment
@@ -128,11 +128,14 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: my-service
+  name: nginx-service
 spec:
   type: NodePort
   selector:
-    app.kubernetes.io/name: MyApp
+    # selector 작성 시 주의
+    # 아래와 같이 작성하면 제대로 외부와 제대로 연결되지 않음
+    # app: nginx 와 같이 작성해야 동작
+    app.kubernetes.io/name: nginx
   ports:
     - port: 80
       # By default and for convenience, the `targetPort` is set to
@@ -143,6 +146,7 @@ spec:
       # will allocate a port from a range (default: 30000-32767)
       nodePort: 30007
 ```
+* yaml 대신 kubectl expose 명령어를 사용하여 서비스 생성도 가능
 
 # 도움이 되는 명령어
 * 저널 컨트롤를 통한 kubelet log 확인
