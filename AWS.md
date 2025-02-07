@@ -13,4 +13,5 @@ ssh <사용자>@<private subnet의 private ip>
 * db의 업데이트 등 private subnet에서 외부 리소스에 접근이 필요할 때
 * private subnet에서 outbound 개념
 * NAT gateway(신식) 또는 NAT instance(구식) -> 둘 다 비용 발생, gateway가 비싸고, eip도 사용함
-* public subnet에 nat gw 생성 -> private subnet의 라우팅 테이블 수정 및 nat gw 연결
+* public subnet에 nat gw 생성 -> private subnet의 gw 연결 및 라우팅 테이블 수정(0.0.0.0/0 -> gw) 
+* 무조껀 0.0.0.0/0만 되는듯
