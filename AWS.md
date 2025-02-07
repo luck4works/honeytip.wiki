@@ -5,6 +5,8 @@
 * bastion host에서 접속 시 해당 키 페어를 사용하여 private subnet에 접속
 ```linux
 ssh -i <해당 키 페어> <사용자>@<private subnet의 private ip>
+# 또는 ~/.ssh/id_rsa 등 기본 ssh private key 파일로 변경 후
+ssh <사용자>@<private subnet의 private ip>
 ```
 # private subnet -> public subnet -> 외부 리소스 접근
 * db의 업데이트 등 private subnet에서 외부 리소스에 접근이 필요할 때
