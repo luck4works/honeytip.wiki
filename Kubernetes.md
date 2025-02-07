@@ -1,7 +1,7 @@
 # 테스트 환경
 * kubernetes v1.32
 * AWS EC2 t2.medium (control plane)
-* AWS EC2 t2.small (node) x2 -> 가능한지 다시 확인 필요
+* AWS EC2 t2.micro (node) x2 -> node는 1cpu 1gb도 가능
 * AMI Ubuntu 22.04 LTS
 * Container Runtime containerd
 * CNI WeaveNet
@@ -25,7 +25,7 @@ sudo swapon -s
 * 방화벽 끄기
 ```linux
 # ufw를 사용하는 경우
-sudo systemctl stop ufw
+sudo systemctl disable --now ufw
 ```
 * AWS 보안그룹 모두 허용
 * 각 머신 별 hostname 변경(호스트 네임 변경 시 노드를 다시 등록해야 함, control plane 포함)
@@ -96,7 +96,7 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```linux
 export KUBECONFIG=/etc/kubernetes/admin.conf
 ```
-* 위 설정을 node에 하는 경우 kubectl 실행 가능
+* 위 설정을 node에 하는 경우에 node에서도 kubectl 실행 가능
 
 # 노드 -> 컨트롤 조인(노드)
 * 팁: 컨트롤에서 kubeadm init 결과 나오는 명령어(특히 private IP) 그대로 입력해야 조인됨
@@ -112,7 +112,7 @@ kubeadm token list
 openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outform der 2>/dev/null | openssl dgst -sha256 -hex | sed 's/^.* //'
 ```
 
-# CNI 설정(컨트롤만? -> 확인 필요)
+# CNI 설정(컨트롤)
 * cni addon provider 및 버전에 따라 경로는 변경 될 수 있으니 최신 버전을 확인할 것
 ```linux
 kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml
