@@ -37,13 +37,17 @@ sudo systemctl restart containerd
 * 공식 사이트의 지침을 따름
 
 # 노드 -> 컨트롤 조인
+* 팁: 컨트롤에서 kubeadm init 결과 나오는 명령어(특히 IP) 그대로 입력해야 조인됨
 ```linux
-kubeadm join
+kubeadm join dasfiosdjaf
+```
 
 # CNI 설정(컨트롤만?)
 * kubeadm init 후 환경설정 적용 후 -> kubectl 사용 가능
 * 경로는 변경 될 수 있으니 최신버전을 확인할 것
+```linux
 kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml
+```
 
 # 도움이 되는 명령어
 * 저널 컨트롤를 통한 kubelet log 확인
