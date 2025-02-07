@@ -190,6 +190,11 @@ kubectl get <pod/node/deployment/relicaset/service> -o wide
 ```linux
 kubectl get componentstatuses
 ```
+* 실시간 모니터링
+```linux
+watch -n 0.5 kubectl get pods -o wide
+```
+
 
 # 오류 처리
 * ipv4 forward 관련
