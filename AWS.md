@@ -1,4 +1,4 @@
-# 외부 -> public subnet -> private subnet 접속
+# 외부 -> public subnet -> private subnet ssh 접속
 * private subnet으로의 inbound 개념
 * 일반적으로 bastion host 방식 사용
 * private subnet 내 ec2 생성 시 반드시 키 페어(.pem)를 선택
@@ -18,5 +18,5 @@ ssh <사용자>@<private subnet의 private ip>
 
 # API Gateway
 * 는 VPC 외부에 있을걸?
-* http uri 연결로 private subnet이 되는지?
+* http uri 연결로 private subnet이 되는지? elb 만들고, vpc link를 통해서?
 * vpc 리소스 접근인지?
