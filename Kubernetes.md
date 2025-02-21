@@ -9,7 +9,7 @@
 # 미리 설정하면 좋은 것
 * root 계정으로 진행
 * swap 끄기(AWS 우분투에서는 기본적으로 꺼져있음)
-```linux
+```bash
 #swap 임시 비활성화
 sudo swapoff -a 
 
@@ -23,19 +23,19 @@ sudo free -m
 sudo swapon -s
 ```
 * 방화벽 끄기
-```linux
+```bash
 # ufw를 사용하는 경우
 sudo systemctl disable --now ufw
 ```
 * AWS 보안그룹 모두 허용
 * 각 머신 별 hostname 변경(호스트 네임 변경 시 노드를 다시 등록해야 함, control plane 포함)
-```linux
+```bash
 sudo hostnamectl set-hostname <변경할 호스트명>
 ```
 * 각 머신 업데이트
 
 # 컨테이너 런타임 설정(모두)
-```linux
+```bash
 sudo apt-get update
 
 # 설치
@@ -60,7 +60,7 @@ sudo systemctl restart containerd
 
 # 쿠버네티스 패키지 설치(모두)
 * 버전 변경에 따라 바뀌니 공식 사이트의 최신 지침을 따를 것 
-```linux
+```bash
 sudo apt-get update
 
 # 필요 패키지 설치
@@ -83,28 +83,28 @@ sudo systemctl enable --now kubelet
 
 # control plane 설정(컨트롤)
 * 초기화
-```linux
+```bash
 kubeadm init
 ```
 * 초기화 후 다른 사용자가 쿠버네티스를 사용할 수 있도록 설정
-```linux
+```bash
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 * root로 하는 경우(별도의 설정이 없다면 로그인 할 때마다 실행 필요)
-```linux
+```bash
 export KUBECONFIG=/etc/kubernetes/admin.conf
 ```
 * 위 설정을 node에 하는 경우에 node에서도 kubectl 실행 가능
 
 # 노드 -> 컨트롤 조인(노드)
 * 팁: 컨트롤에서 kubeadm init 결과 나오는 명령어(특히 private IP) 그대로 입력해야 조인됨
-```linux
+```bash
 kubeadm join <control-plane-host>:<control-plane-port> --token <token> --discovery-token-ca-cert-hash sha256:<hash>
 ```
 * 토큰/해쉬를 잃어버린 경우
-```linux
+```bash
 # 토큰
 kubeadm token list
 
@@ -114,14 +114,14 @@ openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outfor
 
 # CNI 설정(컨트롤)
 * cni addon provider 및 버전에 따라 경로는 변경 될 수 있으니 최신 버전을 확인할 것
-```linux
+```bash
 kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml
 ```
 
 # 배포
 * 설정이 쉬운 방법: Node Port(각 노드에 직접 접근하도록 포트 설정)
 * nginx deployment.yaml 예시
-```linux
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -145,7 +145,7 @@ spec:
         - containerPort: 80
 ```
 * nginx service.yaml 예시
-```linux
+```yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -168,37 +168,37 @@ spec:
       nodePort: 30007
 ```
 * 적용하기
-```linux
+```bash
 kubectl apply -f <deployment/service.yaml>
 ```
 * yaml 대신 kubectl expose 명령어를 사용하여 서비스 생성도 가능
 * endpoint 접근하기
-```linux
+```bash
 # 브라우저에서
 <node IP>:<node port>
 ```
 # 도움이 되는 명령어
 * 저널 컨트롤를 통한 kubelet log 확인
-```linux
+```bash
 journalctl -u kubelet -f
 ```
 * 쿠버네티스 구성요소 상태 확인
-```linux
+```bash
 kubectl get <pod/node/deployment/relicaset/service> -o wide
 ```
 * control plane 구성요소 상태 확인
-```linux
+```bash
 kubectl get componentstatuses
 ```
 * 실시간 모니터링
-```linux
+```bash
 watch -n 0.5 kubectl get pods -o wide
 ```
 
 
 # 오류 처리
 * ipv4 forward 관련
-```linux
+```bash
 sudo nano /etc/sysctl.conf
 net.ipv4.ip_forward = 1
 sudo sysctl -p
