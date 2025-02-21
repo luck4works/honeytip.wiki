@@ -1,3 +1,15 @@
+* main.ts에 logger, validation pipe 설정
+```typescript
+app.userLogger(app.get(Logger)); // nests-pino라는 logger
+App.useGlobalPipes(new ValidationPipe{
+	whitelist:  true,
+	forbidNonWhitelisted: true,
+	transformOptions: {
+		enableImplicitConversion: true, // 자동 타입 변환(dto->entity)
+	}
+})
+```
+
 * entity.ts에 선언하면 업데이트 마다 version+1 자동 수행
 ```typescript
 @VersionColumn()
