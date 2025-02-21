@@ -1,7 +1,7 @@
 * main.ts에 logger, validation pipe 설정
 ```javascript
 app.userLogger(app.get(Logger)); // nests-pino라는 logger
-App.useGlobalPipes(new ValidationPipe{
+app.useGlobalPipes(new ValidationPipe{
 	whitelist:  true,
 	forbidNonWhitelisted: true,
 	transformOptions: {
