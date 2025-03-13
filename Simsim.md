@@ -32,3 +32,18 @@ certbot renew --dry-run
 # 도커 이미지에서는 systemctl restart nginx 불가
 nginx -s reload
 ```
+
+* duckdns ddns설정
+```debian
+sudo docker run -d \
+  --name=duckdns \
+  -e SUBDOMAINS=subdomain \
+  -e TOKEN=토큰 \
+  --restart unless-stopped \
+  lscr.io/linuxserver/duckdns:latest
+```
+
+* 확인
+```debian
+sudo docker logs
+```
