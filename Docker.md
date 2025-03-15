@@ -89,3 +89,14 @@ graphroot = "/data"
 ### 파일 경로 2
 * /usr/share/containers/containers.conf
 * 용도를 모르겠다.
+
+### docker compose?
+* docker compose - docker 의 관계는 마치 kubernetes - containerd의 관계와 같다.
+* 한 대의 머신에 하나의 compose 운영 만을 생각하는 듯이 동작하여, service를 나누면 다른 서비스들과 별도라는 경고가 나온다.
+
+### docker compose + npm
+* npm을 사용하기 위해서는 뒷단의 서비스들도 전부 동일한 docker compose network에 연결되어 있어야 함
+* npm reverse proxy는 docker compose 내부 ip를 사용하여 동작한다.(중요)
+* 도커에 노출된 포트를 사용하는 경우 502 gateway 오류가 발생
+* 따라서 뒷단의 서비스들을 docker compose로 운영하는 것이 편리함 -> expose만 하여 사용이 가능할지 확인 필요
+* npm은 https일 필요는 없고, 방화벽을 통해 관리 포트는 막고 내부접속으로만 가능하게 하는 것이 좋을듯
