@@ -1,3 +1,5 @@
+## 로컬/테스트 환경 https
+ 
 ### 테스트 환경 구성
 * nginx : reverse proxy 및 http > https 리다이렉트, SSL 설정
 [https://nginx.org/](https://nginx.org/)
@@ -51,3 +53,24 @@ location ~* ^/boot/(.*) {
     proxy_pass http://IP:PORT;
 }
 ```
+
+## public https
+
+### 도메인
+* duckdns에 등록
+
+### certbot 사용
+* let's encrypt의 인증서를 이용하여 자동으로 nginx/apache에 인증서를 설정하고 갱신
+* certbot와 함께 python3-certbot-nginx 를 설치해야 nginx 설정을 자동으로 바꿔줌
+* 다음 명령어를 실행하면 도메인에 인증서를 발급하여 nginx에 자동등록 및 갱신을 해줌
+```bash
+# 인증서 생성, 자동등록 및 갱신
+sudo certbot --nginx -d example.com
+
+# 자동갱신 설정 확인
+sudo systemctl list-timers | grep certbot
+```
+### 채신기술
+* TailScale: VPN
+* WindSurf: AI IDE
+* TailWind: css
