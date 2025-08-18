@@ -1,3 +1,4 @@
+# OLD
 ## 개요
 * 하드웨어 수준(CPU)의 가상화 기능을 BIOS에서 켜야 한다.
 * Intel의 경우 'Intel Virtualization Technology' (VMX, VT-X 등의 이름으로도 불림), AMD의 경우 'SVM' 등
@@ -100,3 +101,33 @@ graphroot = "/data"
 * 도커에 노출된 포트를 사용하는 경우 502 gateway 오류가 발생
 * 따라서 뒷단의 서비스들을 docker compose로 운영하는 것이 편리함 -> expose만 하여 사용이 가능할지 확인 필요
 * npm은 https일 필요는 없고, 방화벽을 통해 관리 포트는 막고 내부접속으로만 가능하게 하는 것이 좋을듯
+
+# NEW
+
+### 차이점
+* docker login: 이미지를 push/pull 할 위치 지정
+* docker context: 이미지 빌드/엔진 위치 지정
+* docker build -t: 빌드 시 이미지에 태그 지정
+* docker tag: 이미 만들어진 이미지에 새 태그 지정
+
+### 주의점
+* 이미지 빌드 시에 아키텍처에 주의
+* 맥 로컬에서 빌드하는 경우 arm64로 될 것이니 꼭 확인할 것
+* arm64로 빌드되는 경우 다음과 같이 amd64로 지정하여 빌드
+```
+docker buildx build -f docker/Dockerfile.frontend --platform linux/amd64 -t frontend:latest --load .
+```
+
+### docker private registry
+* 공식적으로는 도커로만 제공
+* 데이터 저장: /var/lib/registry
+* 인증 정보: /auth
+* 인증은 http basic auth(id/pw)를 제공
+* httpd의 bcrypt 암호화 바이너리(htpasswd)를 이용하여 사용자정보 파일을 생성하고 이것을 registry의 볼륨에 연결하는 방식
+```cmd
+docker run --rm --entrypoint htpasswd httpd:2 -Bbn test 'test' | sudo tee /opt/registry-auth/htpasswd > /dev/null
+```
+* registry 실행 시에 htpasswd 방식을 설정
+```cmd
+docker run -d --name registry -p 5000:5000 -v registry:/var/lib/registry -v /opt/registry-auth:/auth:ro -e REGISTRY_AUTH=htpasswd -e REGISTRY_AUTH_HTPASSWD_REALM="Registry Realm"  -e REGISTRY_AUTH_HTPASSWD_PATH=/auth/htpasswd registry:2
+```
