@@ -117,6 +117,7 @@ graphroot = "/data"
 ```
 docker buildx build -f docker/Dockerfile.frontend --platform linux/amd64 -t frontend:latest --load .
 ```
+* aws t3.micro로 빌드를 하기에는 너무나 오래 걸리고, 인스턴스가 죽는 것 같다
 
 ### docker private registry
 * 공식적으로는 도커로만 제공
