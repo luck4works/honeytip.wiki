@@ -29,3 +29,4 @@ colima start --cpu 4 --memory 8 --disk 50 --vm-type=vz
 * docker buildx ls 해보면 colima 와 함께 default error가 있는데 이건 무시(오리지널 도커 데몬에 붙는거기 때문)
 * 귀찮기 때문에 SW단속 문제가 없다면 그냥 docker desktop 쓰는 것을 추천
 * 그닥 가벼운거 같지도 않다
+* 그래서 apple container는 언제 정식 출시됨?
