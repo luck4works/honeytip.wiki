@@ -25,7 +25,7 @@ colima start --cpu 4 --memory 8 --disk 50 --vm-type=vz
 ### 기타
 * 맥에서 brew로 Colima 사용 시 위와 같이 하나씩 다 설정해줘야 된다
 * 올인원 moby 있다는데 2025년에 퇴출(?)됨
-* 상태확인 등은 colima status 또는 ~/.colima/어디의 yaml 파일 참조
+* 상태 확인 등은 colima status 또는 ~/.colima/default/colima.yaml 파일 참조
 * docker buildx ls 해보면 colima 와 함께 default error가 있는데 이건 무시(오리지널 도커 데몬에 붙는거기 때문)
 * 귀찮기 때문에 SW단속 문제가 없다면 그냥 docker desktop 쓰는 것을 추천
 * 그닥 가벼운거 같지도 않다
